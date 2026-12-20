@@ -182,3 +182,4 @@ class WeatherFormatters {
         .join(' ');
   }
 }
+

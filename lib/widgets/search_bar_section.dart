@@ -388,3 +388,4 @@ class _CityChip extends StatelessWidget {
     );
   }
 }
+

@@ -99,3 +99,4 @@ class StorageService {
     await prefs?.setString(key, encoded);
   }
 }
+

@@ -302,3 +302,4 @@ class WeatherController extends ChangeNotifier {
     super.dispose();
   }
 }
+

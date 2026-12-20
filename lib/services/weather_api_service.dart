@@ -361,3 +361,4 @@ class _ForecastResult {
     required this.daily,
   });
 }
+

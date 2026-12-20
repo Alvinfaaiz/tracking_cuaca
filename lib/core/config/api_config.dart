@@ -14,3 +14,4 @@ class ApiConfig {
   static const Duration requestTimeout = Duration(seconds: 12);
   static const Duration uvRequestTimeout = Duration(seconds: 5);
 }
+

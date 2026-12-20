@@ -171,3 +171,4 @@ class _WeatherSkeletonState extends State<WeatherSkeleton>
     );
   }
 }
+

@@ -95,3 +95,4 @@ class WeatherException implements Exception {
   @override
   String toString() => 'WeatherException($type): $title - $message';
 }
+

@@ -349,3 +349,4 @@ class _WeatherIconPainter extends CustomPainter {
         oldDelegate.isNight != isNight;
   }
 }
+

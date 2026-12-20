@@ -362,3 +362,4 @@ class _LocationNoticeBanner extends StatelessWidget {
     );
   }
 }
+
