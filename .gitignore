@@ -1,45 +1,44 @@
-# Miscellaneous
-*.class
-*.log
-*.pyc
-*.swp
-.DS_Store
-.atom/
-.build/
-.buildlog/
-.history
-.svn/
-.swiftpm/
-migrate_working_dir/
+# Environment & API Keys (WAJIB agar API key tidak bocor)
+.env
+.env.local
+.env.*.local
+*.key
 
-# IntelliJ related
-*.iml
-*.ipr
-*.iws
-.idea/
+# Dependencies & Build (Node.js / Web)
+node_modules/
+dist/
+build/
+.next/
+out/
+.cache/
+.vite/
 
-# The .vscode folder contains launch configuration and tasks you configure in
-# VS Code which you may wish to be included in version control, so this line
-# is commented out by default.
-#.vscode/
+# Python (jika pakai backend/script Python)
+__pycache__/
+*.py[cod]
+venv/
+.venv/
 
-# Flutter/Dart/Pub related
-**/doc/api/
-**/ios/Flutter/.last_build_id
+# Flutter / Dart (jika pakai Flutter)
 .dart_tool/
-.flutter-plugins
-.flutter-plugins-dependencies
+.packages
 .pub-cache/
 .pub/
 /build/
 
-# Symbolication related
-app.*.symbols
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
 
-# Obfuscation related
-app.*.map.json
+# Editor & IDE
+.vscode/
+.idea/
+*.swp
+*.swo
 
-# Android Studio will place build artifacts here
-/android/app/debug
-/android/app/profile
-/android/app/release
+# OS Files
+.DS_Store
+Thumbs.db
+desktop.ini
