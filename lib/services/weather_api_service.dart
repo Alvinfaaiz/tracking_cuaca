@@ -23,6 +23,7 @@ class WeatherApiService {
 
   /// Fetches full weather bundle (current + hourly + daily + optional UV) by city name.
   Future<WeatherBundle> fetchWeatherByCity(String city) async {
+    _ensureApiKeyConfigured();
     final trimmed = city.trim();
     if (trimmed.isEmpty) {
       throw WeatherException.cityNotFound(city);
@@ -46,6 +47,7 @@ class WeatherApiService {
 
   /// Fetches full weather bundle by coordinates.
   Future<WeatherBundle> fetchWeatherByCoords(double lat, double lon) async {
+    _ensureApiKeyConfigured();
     final uri = Uri.https(
       ApiConfig.openWeatherHost,
       '/data/2.5/weather',
@@ -65,6 +67,7 @@ class WeatherApiService {
 
   /// Autocomplete city search using OpenWeatherMap Geocoding API.
   Future<List<CitySuggestion>> searchCities(String query) async {
+    if (!ApiConfig.isConfiguredKey(_apiKey)) return const [];
     final trimmed = query.trim();
     if (trimmed.length < 2) return const [];
 
@@ -304,6 +307,12 @@ class WeatherApiService {
       return null;
     } catch (_) {
       return null;
+    }
+  }
+
+  void _ensureApiKeyConfigured() {
+    if (!ApiConfig.isConfiguredKey(_apiKey)) {
+      throw WeatherException.unauthorized();
     }
   }
 

@@ -1,8 +1,10 @@
 # Environment & API Keys (WAJIB agar API key tidak bocor)
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
 *.key
+*.pem
+secrets.json
 
 # Dependencies & Build (Node.js / Web)
 node_modules/
