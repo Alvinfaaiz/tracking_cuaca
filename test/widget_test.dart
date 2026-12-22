@@ -186,6 +186,27 @@ void main() {
         ),
       );
     });
+
+    test('rejects unconfigured placeholder API key before network call', () async {
+      final mockClient = MockClient(
+        (_) async => throw StateError('Should not perform HTTP request'),
+      );
+      final service = WeatherApiService(
+        client: mockClient,
+        apiKey: 'YOUR_NEW_API_KEY_HERE',
+      );
+
+      expect(
+        () => service.fetchWeatherByCity('Jakarta'),
+        throwsA(
+          isA<WeatherException>().having(
+            (e) => e.type,
+            'type',
+            WeatherErrorType.unauthorized,
+          ),
+        ),
+      );
+    });
   });
 
   group('WeatherHomePage Widget Tests', () {

@@ -55,9 +55,9 @@ class WeatherException implements Exception {
 
   factory WeatherException.unauthorized() => const WeatherException(
         type: WeatherErrorType.unauthorized,
-        title: 'Konfigurasi API Bermasalah',
+        title: 'API Key Belum Dikonfigurasi',
         message:
-            'API key cuaca tidak valid atau belum aktif. Periksa konfigurasi API Anda.',
+            'API key OpenWeatherMap tidak valid atau belum diisi. Atur OPENWEATHER_API_KEY di file .env lalu muat ulang aplikasi.',
       );
 
   factory WeatherException.locationDenied({bool permanently = false}) =>
